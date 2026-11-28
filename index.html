@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense & Budget Visualizer</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div id="balance-display">
+    <span class="balance-label">Total Spent</span>
+    <span id="balance-amount">$0.00</span>
+  </div>
+
+  <div id="storage-warning" class="warning-banner" hidden></div>
+
+  <form id="transaction-form">
+    <div class="form-field">
+      <label for="item-name">Item Name</label>
+      <input type="text" id="item-name" maxlength="100" placeholder="e.g. Lunch">
+      <span class="field-error" id="item-name-error"></span>
+    </div>
+
+    <div class="form-field">
+      <label for="item-amount">Amount</label>
+      <input type="number" id="item-amount" step="0.01" placeholder="0.00" min="0.01">
+      <span class="field-error" id="item-amount-error"></span>
+    </div>
+
+    <div class="form-field">
+      <label for="item-category">Category</label>
+      <select id="item-category">
+        <option value="">-- Select --</option>
+        <option value="Food">Food</option>
+        <option value="Transport">Transport</option>
+        <option value="Fun">Fun</option>
+      </select>
+      <span class="field-error" id="item-category-error"></span>
+    </div>
+
+    <button type="submit">Add Transaction</button>
+  </form>
+
+  <ul id="transaction-list"></ul>
+
+  <div id="chart-container">
+    <canvas id="spending-chart"></canvas>
+  </div>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
